@@ -1,0 +1,15 @@
+http:
+  routers:
+    nginx:                           # Router name (identifier)
+      rule: "Host(`localhost`)"      # Condition for next action
+      service: nginx-service
+      entryPoints:
+        - websecure                  #Enforces only http entrypoint
+      tls: {}
+
+
+  services:
+    nginx-service:
+      loadBalancer:
+        servers:
+          - url: "http://nginx:80"
